@@ -1,0 +1,14 @@
+.env
+.env.*
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+runs/
+tmp/
+*.eprj3
+*.enet
+*.zip
+.DS_Store
+Thumbs.db
