@@ -11,6 +11,7 @@
 - **选料**　贴片阻容优先英制 0603（公制 1608），结合耐压、实际功耗、温度降额、直流偏压和装配条件判断。
 - **原理图**　优先 A4 横向、单页中文分区。先放电源入口、保护和转换，再按输入 → 调理 → 主控 → 输出排列。拥挤时按功能拆成多张 A4。
 - **PCB**　先固定机械边界和接口，再处理去耦、关键电流回路与参考平面。布线后按实际铜层核对回流、连通和 DRC。
+- **独立评审**　整板、原理图、布局和布线每轮设计都自动派遣电气子 Agent 预审。写入并回读后，由电气和验证角色独立复审，涉及 PCB 时加派 PCB 角色。精简模式也保留该流程。宿主无法派遣时会注明待独立评审。[查看分工](skills/easyboard/references/design-review.md)
 - **分级评审**　常规任务只报告结果和异常。电源、换料和工业接口专项核算。高压、大电流、高速和精密模拟等关键路径深入检查。只复用仍然有效的依据。
 
 [工程约束与评审判据](skills/easyboard/references/engineering-rules.md) · [设计规格](skills/easyboard/references/spec-format.md) · [布局规则](skills/easyboard/references/layout-rules.md) · [布线指南](skills/easyboard/references/routing-guide.md)

@@ -16,9 +16,9 @@ description: 在嘉立创 EDA 专业版中单独做 PCB 布局、摆放器件、
 ## 本阶段执行
 
 1. 按[共用规则](../easyboard/SKILL.md#规则)和[流程](../easyboard/references/board-workflow.md#流程)第 1 步定位工程，只执行本阶段。已有工程使用 `project.name` 和 `project.board` 定位原板，重试始终复用原工程。缺输入时先说明缺哪一份资料。
-2. 新建、电气输入变化或缺少有效预审时运行 `easyboard review --spec spec.json --read-symbols`。其余复用同版依据，只查受影响项。
+2. 每轮写入前运行 `easyboard review --spec spec.json --read-symbols`，按[独立评审](../easyboard/references/design-review.md)自动派遣只读电气子 Agent 预审。精简模式同样派遣。收到意见并处理确认缺陷后再写入。
 3. 允许整阶段重建时运行 `easyboard build spec.json --stage layout --decide agent`。上游需要改变时列出证据，只改用户指定的阶段。
-4. 写入后核对实际产物。先读摘要，需要明细再用 `easyboard review <本次运行目录> --spec spec.json`。默认自行复核，明确要求独立评审时才按[独立评审](../easyboard/references/design-review.md)分工。简报结果、路径、异常和验证缺口，不逐件列通过项。
+4. 写入后核对实际产物。先读摘要，需要明细再用 `easyboard review <本次运行目录> --spec spec.json`。自动派遣电气、PCB、验证 子 Agent 分别复审同版原始证据，收齐意见再交付。局部修订只复核受影响项。简报结果、路径、异常和验证缺口，不逐件列通过项。
 
 核对同步后的位号和料号、实读位置、板框、极性、相邻接插件实体和操作空间、晶振与负载电容、去耦与电源回路。涉及相应回路时按 [专项复核](../easyboard/references/physical-review.md) 记录可检查项。交付尺寸、布局预览、约束和待布线清单。保持原理图原样，到布局结束。 单阶段不自动发版。
 
