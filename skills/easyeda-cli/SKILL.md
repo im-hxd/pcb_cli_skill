@@ -388,7 +388,9 @@ return res.value;
 2. Allow room for part numbers, net labels, wires, borders and the title block. Optimize wrapping and grouping before splitting across A4 sheets. Keep each loop together and verify cross-sheet connectivity. Do not increase the paper size automatically.
 3. After the final write, check the saved frame dimensions and rendered page. Changing only the displayed page-size text is insufficient. For a partial edit, do not run a full-page generator that rearranges unrelated objects.
 
-**原理图默认 A4 横向、单页分区。** 新设计和整页重绘没有固定模板时，在生成规格时显式写入 `"schematic": {"layout": "zones", "sheetSize": "A4"}`。按信号流填写 `blocks`，从左到右、从上到下排列，保留中文分区标题。先调整分组和换行，仍拥挤则按功能拆为多张 A4。不要自动换成 A3、A2 或缩字硬塞。用户明确指定的纸型和已有固定模板优先，局部修改保持原图页。
+**原理图默认 A4 横向、单页分区。** 新设计和整页重绘没有固定模板时，在生成规格时显式写入 `"schematic": {"layout": "zones", "sheetSize": "A4"}`。按信号流填写 `blocks`，从左到右、从上到下排列，统一蓝灰分区标题栏，编号、中文功能名和主器件型号分级。器件对齐网格并统一留白，网络标签优先水平，设计备注统一放在分区左下角。先调整分组和换行，仍拥挤则按功能拆为多张 A4。不要自动换成 A3、A2 或缩字硬塞。用户明确指定的纸型和已有固定模板优先，局部修改保持原图页。
+
+相邻同区同网地脚及并排去耦的同网地端优先共用短地线，地符号置于下方。远端就近独立标地，不跨区拉地线，不合并不同地网。对照成图与网表复核，说明不支持的样式。配合 EasyBoard 时遵循其 `references/layout-rules.md` 中的“原理图排版六项规范”。
 
 使用 EasyBoard 时按[工程约束](../easyboard/references/engineering-rules.md#分级评审)中的分级评审和对应阶段执行，未安装时按本节直接操作。仅维护 Skill 时不启动客户端。局部改动先核实命令影响范围，避免全页或整板重建。报告 DRC 结果时写清检查对象、启用的规则和已知豁免，无法读取的范围标为未知。电气余量和实测性能需单独给出证据。
 
