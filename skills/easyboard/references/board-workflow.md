@@ -47,7 +47,7 @@
    - 多种布局先离线 `easyboard plan` 比较，选好再写入编辑器。交接只传工作工程、板名和运行目录；评审读取同版产物。收尾清理本次创建的临时工作目录；删除工程内失败板须经用户同意，再用 `easyboard boards --delete`。
    CLI 默认目标会随工程是否存在而变化；按上述情形显式传 `--target`，其余选择可用 `--decide agent`。默认布线 `chamfer45`、信号线 8 mil。未给 `--decide` 且缺少设置时，`build` 以退出码 6 停止并给出问句。
    运行记录默认写到当前目录的 `runs/`，需要放别处时加 `--runs 目录`。
-2. **按功能块确定电路再选器件。** 先用 `circuit show` 判断模板能否覆盖工作条件、接口和动作。模板适用时用 `circuit add` 生成，并核对实际网络、处理模板列出的待办。
+2. **按功能块确定电路再选器件。** 先用 `circuit show` 判断模板能否覆盖工作条件、接口和动作。模板与自定义方案中的芯片均按[选型规则](engineering-rules.md#选型)先核实立创商城供货，优先成熟可行的国产方案。模板适用时用 `circuit add` 生成，并核对实际网络、处理模板列出的待办。
    自定义电路以选定料号、厂商及封装对应的手册应用图为起点。明确功能块之间的电压、信号方向和回流。
    需要参考设计时按型号或接口查 [立创官方工程目录](hardware/lckfb-project-catalog.md)，核心板、USB 串口、I²C 或隔离接口可直接查 [参考电路](hardware/lckfb-reference-designs.md)。
    遇到多层板、BGA、DDR、MIPI、HDMI、PCIe 或射频时，读 [立创多层板案例](hardware/lckfb-multilayer-cases.md) 对应段落，取同类工程的连接和布局依据，以新板的器件和生产叠层定参数。
